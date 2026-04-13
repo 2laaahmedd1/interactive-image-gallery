@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina Gallery — Responsive Portfolio Image Lightbox</title>
+    <meta
+      name="description"
+      content="Lumina Gallery: a responsive image grid with an accessible lightbox, keyboard navigation, and vanilla JavaScript. No frameworks — ready for GitHub Pages."
+    />
+    <meta name="author" content="ABN" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0c0a08" />
+
+    <!-- Open Graph (update og:url after you deploy) -->
+    <meta property="og:title" content="Lumina Gallery — Interactive Image Portfolio" />
+    <meta
+      property="og:description"
+      content="Responsive grid, accessible lightbox, and keyboard shortcuts. Built with HTML, CSS, and vanilla JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <!-- After first GitHub Pages deploy, add: <meta property="og:url" content="https://YOUR_USER.github.io/YOUR_REPO/" /> -->
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#gallery-grid">Skip to gallery</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <p class="site-header__eyebrow">Portfolio piece</p>
+        <h1 class="site-header__title">Lumina Gallery</h1>
+        <p class="site-header__subtitle">
+          Responsive grid, lightbox viewer, and full keyboard support. Built with semantic HTML,
+          CSS, and a small amount of JavaScript — no frameworks.
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" class="main">
+      <!-- region: landmark for screen readers -->
+      <section
+        class="gallery-section"
+        role="region"
+        aria-labelledby="gallery-heading"
+      >
+        <div class="gallery-section__head">
+          <h2 id="gallery-heading" class="gallery-section__title">Gallery</h2>
+          <p id="gallery-instructions" class="gallery-section__hint">
+            Activate a thumbnail to open the lightbox. Use arrow keys to move between images,
+            Escape to close.
+          </p>
+        </div>
+
+        <!--
+          Accessibility: replace each <img alt="…"> when you swap photos.
+          Alt should concisely describe the image content (not the file name).
+        -->
+        <ul
+          id="gallery-grid"
+          class="gallery-grid"
+          role="list"
+          aria-describedby="gallery-instructions"
+          aria-label="Image thumbnails"
+        >
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Quiet shore” (1 of 8)'
+              data-title="Quiet shore"
+              data-caption="The kind of evening where the water barely moves and you stop checking your phone."
+              data-thumb="https://picsum.photos/id/10/600/400"
+              data-full="https://picsum.photos/id/10/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/10/600/400"
+                  alt="Placeholder alt: wet sand and shallow waves at sunset — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Under the trees” (2 of 8)'
+              data-title="Under the trees"
+              data-caption="Sunlight doing that thing where it slices through leaves and you remember you’re small."
+              data-thumb="https://picsum.photos/id/13/600/400"
+              data-full="https://picsum.photos/id/13/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/13/600/400"
+                  alt="Placeholder alt: sunlight filtering through tall trees in a forest — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Steel and sky” (3 of 8)'
+              data-title="Steel and sky"
+              data-caption="Bridges always look like someone drew math in the air and called it infrastructure."
+              data-thumb="https://picsum.photos/id/15/600/400"
+              data-full="https://picsum.photos/id/15/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/15/600/400"
+                  alt="Placeholder alt: black and white suspension bridge structure — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “River, rocks, hush” (4 of 8)'
+              data-title="River, rocks, hush"
+              data-caption="Muted colors on purpose — sometimes loud isn’t the move."
+              data-thumb="https://picsum.photos/id/16/600/400"
+              data-full="https://picsum.photos/id/16/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/16/600/400"
+                  alt="Placeholder alt: river flowing through rocky landscape — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “That orange hour” (5 of 8)'
+              data-title="That orange hour"
+              data-caption="Grass silhouettes and a sky that refuses to be subtle."
+              data-thumb="https://picsum.photos/id/17/600/400"
+              data-full="https://picsum.photos/id/17/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/17/600/400"
+                  alt="Placeholder alt: grass silhouettes against orange sunset sky — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Leaf noise” (6 of 8)'
+              data-title="Leaf noise"
+              data-caption="Close enough to see the messy, pretty texture — blur everything else."
+              data-thumb="https://picsum.photos/id/19/600/400"
+              data-full="https://picsum.photos/id/19/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/19/600/400"
+                  alt="Placeholder alt: close-up of green leaves, shallow depth of field — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Empty asphalt” (7 of 8)'
+              data-title="Empty asphalt"
+              data-caption="Road, clouds, quiet — the scene does the talking."
+              data-thumb="https://picsum.photos/id/22/600/400"
+              data-full="https://picsum.photos/id/22/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/22/600/400"
+                  alt="Placeholder alt: empty road through rural landscape under cloudy sky — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+
+          <li class="gallery-grid__item">
+            <button
+              type="button"
+              class="gallery-card"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label='Open image “Fog on the hills” (8 of 8)'
+              data-title="Fog on the hills"
+              data-caption="Layers of gray-green until the world feels half asleep."
+              data-thumb="https://picsum.photos/id/28/600/400"
+              data-full="https://picsum.photos/id/28/1600/1067"
+            >
+              <span class="gallery-card__media">
+                <img
+                  src="https://picsum.photos/id/28/600/400"
+                  alt="Placeholder alt: fog over forested hills at dawn — edit when replacing image"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-card__overlay" aria-hidden="true">
+                <span class="gallery-card__overlay-inner">
+                  <span class="gallery-card__icon" aria-hidden="true">+</span>
+                  <span class="gallery-card__overlay-text">View larger</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__text">
+        Demo images via Lorem Picsum. Replace URLs and <code class="site-footer__code">alt</code> text
+        for your own portfolio assets.
+      </p>
+    </footer>
+
+    <!-- Dialog: focus moves here when opened; Escape returns focus to the trigger -->
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      aria-describedby="lightbox-caption"
+      tabindex="-1"
+      hidden
+    >
+      <div
+        class="lightbox__backdrop"
+        data-lightbox-close
+        tabindex="-1"
+        aria-hidden="true"
+      ></div>
+
+      <div class="lightbox__panel">
+        <button
+          type="button"
+          class="lightbox__close"
+          data-lightbox-close
+          aria-label="Close image viewer"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          data-lightbox-prev
+          aria-label="Previous image"
+        >
+          <span class="lightbox__chevron" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          data-lightbox-next
+          aria-label="Next image"
+        >
+          <span class="lightbox__chevron" aria-hidden="true"></span>
+        </button>
+
+        <figure class="lightbox__figure">
+          <div class="lightbox__stage">
+            <img
+              id="lightbox-image"
+              class="lightbox__image"
+              src=""
+              alt=""
+              width="1600"
+              height="1067"
+            />
+          </div>
+          <figcaption class="lightbox__meta">
+            <h3 id="lightbox-title" class="lightbox__title"></h3>
+            <p id="lightbox-caption" class="lightbox__caption"></p>
+            <p class="lightbox__counter" aria-live="polite">
+              <span class="visually-hidden">Image</span>
+              <span id="lightbox-index">1</span>
+              <span aria-hidden="true"> / </span>
+              <span id="lightbox-total">8</span>
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
